@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASHA Voice-Intake: Build for Bharat pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF4F1;--surface:#FFFFFF;--ink:#12302D;--muted:#4C6662;--line:#C9D9D4;
+  --brand:#0E5A52;--brand-ink:#FFFFFF;--warn-bg:#FFF1BF;--warn-line:#D9A400;--ok-bg:#D7F0DF;--ok-line:#2E8B57;--alert-bg:#FBD9D3;--alert-line:#C4442F;
+  --hero:#0E3B37;--hero-ink:#F2FAF7;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1A18;--surface:#142724;--ink:#E6F2EE;--muted:#9DB8B2;--line:#27413D;
+  --brand:#5CC7B8;--brand-ink:#08201C;--warn-bg:#4A3E0B;--warn-line:#E5B800;--ok-bg:#12382A;--ok-line:#4CC083;--alert-bg:#4A1F18;--alert-line:#F07763;
+  --hero:#08201D;--hero-ink:#E6F2EE;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1A18;--surface:#142724;--ink:#E6F2EE;--muted:#9DB8B2;--line:#27413D;
+  --brand:#5CC7B8;--brand-ink:#08201C;--warn-bg:#4A3E0B;--warn-line:#E5B800;--ok-bg:#12382A;--ok-line:#4CC083;--alert-bg:#4A1F18;--alert-line:#F07763;
+  --hero:#08201D;--hero-ink:#E6F2EE;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Mukta",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Mukta",system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.hero{background:var(--hero);color:var(--hero-ink);padding:3.5rem 0 4rem}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:56rem){.hero .wrap{grid-template-columns:1.2fr 1fr}}
+.kicker{font-size:.95rem;opacity:.8;margin:0 0 1rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.5rem);font-weight:700;letter-spacing:-.02em}
+.hero p.lead{font-size:1.25rem;max-width:34rem;margin:1.25rem 0 0;opacity:.92}
+/* demo phone */
+.phone{background:var(--surface);color:var(--ink);border-radius:1.75rem;padding:1.25rem;max-width:21rem;width:100%;justify-self:center;border:6px solid #000}
+.said{font-size:.95rem;color:var(--muted);margin:0 0 .9rem;padding:.6rem .8rem;border-left:4px solid var(--brand);background:var(--bg);border-radius:.25rem}
+.vitals{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.v{border:2px solid var(--ok-line);background:var(--ok-bg);border-radius:.6rem;padding:.6rem .75rem}
+.v b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem}
+.v span{font-size:.85rem;color:var(--muted)}
+.v.flag{border-color:var(--warn-line);background:var(--warn-bg)}
+.v.flag em{font-style:normal;font-size:.85rem;font-weight:600;display:block;margin-top:.15rem}
+.confirm{margin-top:.8rem;display:flex;gap:.5rem}
+.confirm button{flex:1;font:600 1rem "Mukta",sans-serif;padding:.7rem;border-radius:.6rem;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);min-height:44px}
+.confirm button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+section{padding:3.5rem 0}
+section h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1.5rem}
+.two{display:grid;gap:1.25rem}
+@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.5rem}
+.card h3{font-size:1.3rem;margin-bottom:.6rem}
+.card p{margin:0}
+.today{border-top:6px solid var(--alert-line)}
+.fix{border-top:6px solid var(--ok-line)}
+.noise{margin-top:1.25rem;background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:.9rem;padding:1.25rem 1.5rem}
+.noise p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:40rem;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:1rem 1.1rem;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;background:var(--bg)}
+td:nth-child(2){font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.15rem;white-space:nowrap}
+td small{display:block;font:400 .9rem "Mukta",sans-serif;color:var(--muted)}
+.tools{margin-bottom:1.5rem;max-width:46rem}
+.layers{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.layers li{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--brand);border-radius:.6rem;padding:1.1rem 1.4rem}
+.layers li:nth-child(2){border-left-color:var(--warn-line)}
+.layers li:nth-child(3){border-left-color:var(--alert-line)}
+.layers b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem;display:block}
+.layers span{color:var(--muted);font-size:.95rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:s}
+@media(min-width:56rem){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.5rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:700 1.1rem "Bricolage Grotesque",sans-serif;margin-bottom:.8rem}
+.steps h3{font-size:1.2rem}
+.steps .when{color:var(--muted);font-size:.95rem;margin:.15rem 0 .7rem}
+.steps p{margin:0}
+.goals{margin-top:1.25rem;display:grid;gap:1rem}
+@media(min-width:40rem){.goals{grid-template-columns:1fr 1fr}}
+.goal{background:var(--ok-bg);border:2px solid var(--ok-line);border-radius:.9rem;padding:1.1rem 1.4rem}
+.goal b{font:700 2rem "Bricolage Grotesque",sans-serif;display:block}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.v.flag{animation:pulse 2.4s ease-in-out 2}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--warn-line)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Build for Bharat · Healthcare Access · Round 2 pitch deck</p>
+      <h1>ASHA Voice-Intake</h1>
+      <p class="lead">Turning 10 minutes of phone typing into a 30-second spoken checkup for rural health workers.</p>
+    </div>
+    <div class="phone" role="img" aria-label="Sample screen: spoken checkup filled in automatically, with one unclear blood pressure reading highlighted in yellow">
+      <p class="said">“BP one-twenty by… <i>(fan noise)</i> …weight fifty-two kilo”</p>
+      <div class="vitals">
+        <div class="v"><span>Weight</span><b>52 kg</b></div>
+        <div class="v flag"><span>Blood pressure</span><b>120 / ?</b><em>Please repeat this reading</em></div>
+      </div>
+      <div class="confirm"><button>Confirm</button><button class="alt">Repeat BP</button></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>The problem and how we solve it</h2>
+    <div class="two">
+      <div class="card today">
+        <h3>What happens today</h3>
+        <p>Every day, an ASHA worker walks from house to house visiting 15 to 20 pregnant women and new mothers. After checking weight and blood pressure, she has to type everything into a 30-field government app on a small phone screen. Because the forms use slow regional keyboards and English medical words, she spends up to 10 minutes per house looking down at her phone instead of talking to the mother, and often stays up late at night finishing missed forms from memory.</p>
+      </div>
+      <div class="card fix">
+        <h3>How ASHA Voice-Intake fixes this</h3>
+        <p>Instead of typing, the worker simply speaks out loud while doing the checkup, mixing her own language (Hindi, Kannada, or Telugu) with everyday medical words. Our app listens, fills the form automatically, shows big color-coded cards on screen, and reads the numbers back aloud so she can confirm with one tap or a quick voice reply.</p>
+      </div>
+    </div>
+    <div class="noise">
+      <h3>Built for real village homes</h3>
+      <p>Crying babies, ceiling fans, and family chatter make homes noisy. Our app never guesses a blurry number. If blood pressure or weight sounds unclear, it highlights that box in yellow and asks her to repeat just that one reading.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface)">
+  <div class="wrap">
+    <h2>Who uses it and how big this can grow</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Who benefits</th><th>Scale in India</th><th>How their day gets better</th></tr></thead>
+        <tbody>
+          <tr><td>ASHA workers<small>Primary users</small></td><td>10+ lakh<small>1 million+ workers</small></td><td>Finishes each home visit report in 30 seconds by speaking instead of 10 minutes of typing, ending late-night paperwork.</td></tr>
+          <tr><td>Mothers and babies<small>Served daily</small></td><td>10+ crore<small>100 million+ villagers</small></td><td>Gets full attention and eye contact during checkups, plus faster care when high blood pressure or low weight is spotted early.</td></tr>
+          <tr><td>PHC and district doctors<small>Health officers</small></td><td>30,000+<small>Primary Health Centres</small></td><td>Receives complete, same-day digital records without missing fields or late batch uploads.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it depends on and our backup plan</h2>
+    <p class="tools"><b>Tools we rely on:</b> Wispr Flow turns mixed-language speech into clean structured data, the phone’s built-in voice engine reads vitals back aloud for free, and local browser storage lets every visit save safely even when mobile internet drops inside concrete houses.</p>
+    <p class="tools"><b>What if voice APIs get expensive or stop working?</b> Public health tools cannot break when budgets tighten or signals drop. We built three layers of protection so the app always works.</p>
+    <ol class="layers">
+      <li><b>Layer 1: Cloud voice (online)</b><span>Uses Wispr Flow when mobile data is available, for the highest accuracy on mixed Hindi, Kannada, and Telugu speech.</span></li>
+      <li><b>Layer 2: Free on-phone fallback (offline or quota limit)</b><span>If cloud limits run out or signal disappears, the app switches automatically to built-in browser speech recognition and lightweight rule-based extraction at zero extra cost.</span></li>
+      <li><b>Layer 3: One-tap card entry (extreme noise)</b><span>If a room is too loud for any microphone, large sunlight-readable cards let the worker tap in numbers in seconds and sync later.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section style="background:var(--surface)">
+  <div class="wrap">
+    <h2>Launch plan: first 50 workers to district rollout</h2>
+    <ol class="steps">
+      <li>
+        <h3>Village pilot</h3><p class="when">Weeks 1 to 4</p>
+        <p>Test with 50 ASHA workers across 2 Primary Health Centres in Andhra Pradesh and Karnataka. Track time saved per visit and accuracy on blood pressure and weight.</p>
+      </li>
+      <li>
+        <h3>Lightweight offline app and RCH sync</h3><p class="when">Months 2 to 3</p>
+        <p>Package as an installable web app under 2 MB with export formatting ready for state Reproductive and Child Health (RCH) portals, expanding to 1,000 workers in one full district block.</p>
+      </li>
+      <li>
+        <h3>Peer-led state rollout</h3><p class="when">Months 4 to 6</p>
+        <p>Partner with State Health Missions and rural health NGOs, training ASHA supervisors in 15-minute hands-on group sessions so workers teach each other.</p>
+      </li>
+    </ol>
+    <div class="goals">
+      <div class="goal"><b>70% faster</b>Pilot goal: time saved per visit</div>
+      <div class="goal"><b>95%+</b>Pilot goal: accuracy on blood pressure and weight</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">ASHA Voice-Intake · Build for Bharat Hackathon</div></footer>
+</body>
+</html>
